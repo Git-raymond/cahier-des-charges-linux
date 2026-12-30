@@ -1,0 +1,42 @@
+---
+- name: Configurer Nginx à partir d'un template
+  hosts: managed
+  become: true
+  tasks:
+    - name: Créer la racine du site
+      ansible.builtin.file:
+        path: "{{ nginx_racine }}"
+        state: directory
+        mode: "0755"
+
+    - name: Déposer la page d'accueil
+      ansible.builtin.copy:
+        dest: "{{ nginx_racine }}/index.html"
+        content: "<h1>{{ inventory_hostname }}</h1>\n"
+        mode: "0644"
+
+    - name: Générer la configuration du site
+      ansible.builtin.template:
+        src: ../templates/nginx_site.conf.j2
+        dest: /etc/nginx/conf.d/demo.conf
+        owner: root
+        group: root
+        mode: "0644"
+      notify: Recharger Nginx
+
+    - name: Désactiver le site par défaut
+      ansible.builtin.file:
+        path: /etc/nginx/sites-enabled/default
+        state: absent
+      notify: Recharger Nginx
+
+    - name: Vérifier la configuration avant le rechargement
+      ansible.builtin.command: nginx -t
+      changed_when: false
+
+  handlers:
+    - name: Recharger Nginx
+      ansible.builtin.service:
+        name: nginx
+        state: reloaded
+
