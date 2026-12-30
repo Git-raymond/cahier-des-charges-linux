@@ -11,6 +11,6 @@ nginx_chemins:
   - { url: /, directive: "try_files $uri $uri/ =404;" }
   - { url: /sante, directive: "return 200 'ok';" }
 
-app_groupe: appdemo
-app_compte: svc_app
-app_dir: /etc/appdemo
+app_groupe: tp_app
+app_compte: tp_svc
+app_dir: /etc/tp-app
