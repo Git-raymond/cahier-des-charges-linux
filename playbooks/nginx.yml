@@ -17,7 +17,7 @@
 
     - name: Générer la configuration du site
       ansible.builtin.template:
-        src: ../templates/nginx_site.conf.j2
+        src: ../templates/nginx.conf.j2
         dest: /etc/nginx/conf.d/demo.conf
         owner: root
         group: root
