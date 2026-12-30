@@ -1,0 +1,16 @@
+paquets: [nginx, cron, rsyslog]
+services: [nginx, cron, rsyslog]
+demo_dir: /srv/demo
+
+nginx_port: 80
+nginx_server_name: demo.local
+nginx_access_log_actif: true
+nginx_access_log: /var/log/nginx/demo_access.log
+nginx_racine: /var/www/demo
+nginx_chemins:
+  - { url: /, directive: "try_files $uri $uri/ =404;" }
+  - { url: /sante, directive: "return 200 'ok';" }
+
+app_groupe: appdemo
+app_compte: svc_app
+app_dir: /etc/appdemo
