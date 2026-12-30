@@ -1,0 +1,19 @@
+server {
+    listen {{ nginx_port }} default_server;
+    server_name {{ nginx_server_name | lower }};
+    root {{ nginx_racine }};
+    index index.html;
+
+{% if nginx_access_log_actif %}
+    access_log {{ nginx_access_log }};
+{% else %}
+    access_log off;
+{% endif %}
+
+{% for chemin in nginx_chemins %}
+    location {{ chemin.url }} {
+        {{ chemin.directive }}
+    }
+{% endfor %}
+}
+
