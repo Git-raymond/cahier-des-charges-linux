@@ -1,0 +1,40 @@
+---
+- name: Installer les services et les ressources de démonstration
+  hosts: managed
+  become: true
+  tasks:
+    - name: Installer les paquets
+      ansible.builtin.apt:
+        name: "{{ item }}"
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+      loop: "{{ paquets }}"
+
+    - name: Démarrer et activer les services
+      ansible.builtin.service:
+        name: "{{ item }}"
+        state: started
+        enabled: true
+      loop: "{{ services }}"
+
+    - name: Créer le répertoire de démonstration
+      ansible.builtin.file:
+        path: "{{ demo_dir }}"
+        state: directory
+        owner: root
+        group: root
+        mode: "0755"
+
+    - name: Créer le fichier de démonstration
+      ansible.builtin.copy:
+        dest: "{{ demo_dir }}/info.txt"
+        content: "Serveur {{ inventory_hostname }} géré par Ansible\n"
+        owner: root
+        group: root
+        mode: "0644"
+
+    - name: Afficher une information système
+      ansible.builtin.debug:
+        msg: "{{ ansible_facts['distribution'] }} {{ ansible_facts['distribution_version'] }}"
+
