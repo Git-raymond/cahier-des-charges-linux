@@ -2,6 +2,6 @@
   "hosts": "managed",
   "manage_service": true,
   "packages": ["nginx", "cron", "rsyslog"],
-  "service": "cron"
+  "service": "rsyslog"
 }
 
