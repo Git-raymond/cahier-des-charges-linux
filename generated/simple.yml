@@ -1,0 +1,9 @@
+- name: Installer un paquet
+  hosts: "managed"
+  become: true
+  tasks:
+    - name: Installer le paquet
+      ansible.builtin.package:
+        name: "tree"
+        state: present
+
