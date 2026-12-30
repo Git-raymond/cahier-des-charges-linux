@@ -1,0 +1,27 @@
+---
+- name: Créer les identités applicatives
+  hosts: managed
+  become: true
+  tasks:
+    - name: Créer le groupe applicatif
+      ansible.builtin.group:
+        name: "{{ app_groupe }}"
+        state: present
+
+    - name: Créer le compte de service non interactif
+      ansible.builtin.user:
+        name: "{{ app_compte }}"
+        group: "{{ app_groupe }}"
+        system: true
+        shell: /usr/sbin/nologin
+        create_home: false
+        password_lock: true
+
+    - name: Créer le répertoire protégé
+      ansible.builtin.file:
+        path: "{{ app_dir }}"
+        state: directory
+        owner: root
+        group: "{{ app_groupe }}"
+        mode: "0750"
+
