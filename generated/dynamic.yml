@@ -1,0 +1,16 @@
+- name: Configuration dynamique
+  hosts: "managed"
+  become: true
+  vars:
+    tools: ["nginx", "cron", "rsyslog"]
+  tasks:
+    - name: Installer les paquets
+      ansible.builtin.apt:
+        name: "{{ tools }}"
+        state: present
+    - name: Activer le service
+      ansible.builtin.service:
+        name: "cron"
+        state: started
+        enabled: true
+
